@@ -8,31 +8,37 @@ for [kadocay](https://github.com/kadocay) — used by 2 separate agents
 (Agent 1: recon + PoC, Agent 2: independent validator) so no invalid report
 reaches a vendor.
 
+**Start with [`PLAYBOOK.md`](PLAYBOOK.md).** It is the main file of this
+repo, written in our own words: the full end-to-end workflow, the recon
+tool chain, checklists for every vuln class, chaining, PoC and report
+templates. The `sources/` folders are the reference library behind it —
+read them when a section points you there, not as the main content.
+
 ### ⚠️ Credits — read first
 
 **All skills, tools, and references in this pack are other people's work
 (their original authors) — NOT kadocay's work.** This repo only **curates
 and bundles** their work in one place. Kadocay's original contribution
 here is only: the curation + the 2-agent workflow (`SKILL.md`,
-`VALIDATOR.md`) + documentation. Full author list + upstream links are in
-[`SOURCES.md`](SOURCES.md) — do not claim the contents of `sources/` as
-your own.
+`PLAYBOOK.md`, `VALIDATOR.md`) + documentation. Copyright notices for the
+bundled works are in [`NOTICE.md`](NOTICE.md) — do not claim the contents
+of `sources/` as your own.
 
 ### Contents
 
 Everything below lives **inside this repo** — no external links needed to
-use it. (Full credits for the original authors are in
-[`SOURCES.md`](SOURCES.md).)
+use it. (Copyright notices for the bundled works are in
+[`NOTICE.md`](NOTICE.md).)
 
 | Component | In this repo | Purpose |
 |---|---|---|
-| Claude-BugHunter | `sources/claude-bughunter/` | 85 skills + 16 commands; curated from 681 HackerOne reports, 24 vuln classes |
-| security-audit-skill | `sources/security-audit-skill/` | Audit skill: recon, web/auth, attack classes, validation + reporting |
-| Agentic-Bug-Hunter | `sources/agentic-bug-hunter/` | Bug chaining, report writing, GraphQL/MCP/LLM audits |
-| bug-bounty-hunting-prompts | `sources/bug-bounty-hunting-prompts/` | Phase 00–10 prompts: recon → triage → validation → duplicate-check |
-| PayloadsAllTheThings | `sources/payloadsallthethings/` | Payloads + bypasses per vuln class (technique reference) |
-| HackTricks | `sources/hacktricks/` | Hacking techniques wiki (technique reference) |
-| nuclei-templates | `sources/nuclei-templates/` | 11,000+ detection templates for nuclei |
+| Hunt skills | `sources/hunt-skills/` | 85 skills + 16 commands; curated from 681 HackerOne reports, 24 vuln classes |
+| Audit skill | `sources/audit-skill/` | Audit skill: recon, web/auth, attack classes, validation + reporting |
+| Chain skills | `sources/chain-skills/` | Bug chaining, report writing, GraphQL/MCP/LLM audits |
+| Hunt prompts | `sources/hunt-prompts/` | Phase 00–10 prompts: recon → triage → validation → duplicate-check |
+| Payload library | `sources/payloads/` | Payloads + bypasses per vuln class (technique reference) |
+| Technique wiki | `sources/wiki/` | Hacking techniques wiki (technique reference) |
+| Scan templates | `sources/templates/` | 11,000+ detection templates for nuclei |
 
 ### Install
 
@@ -43,13 +49,12 @@ Prerequisites: `git`, Go ≥ 1.22, Python ≥ 3.10.
 git clone https://github.com/kadocay/kccy-bugbounty-pack.git
 cd kccy-bugbounty-pack
 
-# 2. Install Go tools via pdtm (or one by one, see below)
-go install github.com/projectdiscovery/pdtm/cmd/pdtm@latest
+# 2. Install the Go tools with pdtm (download the pdtm release binary
+#    first and put it on your PATH), then:
 pdtm -i subfinder,httpx,katana,nuclei,dnsx,naabu,tlsx,notify
 
-# ffuf + interactsh are not in pdtm's list — install manually:
-go install github.com/ffuf/ffuf/v2@latest
-go install github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest
+# ffuf + interactsh are not in pdtm's list — install them from their
+# release binaries and put them on your PATH.
 
 # 3. Install Python tools
 python3 -m venv venv && source venv/bin/activate
@@ -153,25 +158,26 @@ The word "PROVEN" may only be used after kadocay verifies it himself.
 ```
 kccy-bugbounty-pack/
 ├── SKILL.md            # parent skill (how this pack works)
+├── PLAYBOOK.md         # consolidated playbook — start here
 ├── README.md           # this file
 ├── VALIDATOR.md        # Agent 2 validation checklist
 ├── TOOLS.md            # tool list + versions + binary paths
-├── SOURCES.md          # origin of each source + commit + license
+├── NOTICE.md           # copyright notices for bundled works
 ├── .gitignore
-└── sources/            # third-party work (see Credits above)
-    ├── claude-bughunter/
-    ├── security-audit-skill/
-    ├── agentic-bug-hunter/
-    ├── bug-bounty-hunting-prompts/
-    ├── payloadsallthethings/
-    ├── hacktricks/
-    └── nuclei-templates/
+└── sources/            # third-party reference library (see Credits above)
+    ├── hunt-skills/
+    ├── audit-skill/
+    ├── chain-skills/
+    ├── hunt-prompts/
+    ├── payloads/
+    ├── wiki/
+    └── templates/
 ```
 
 ### License
 
 MIT — see `LICENSE`. Contents of `sources/` are their original authors'
-work and follow their respective upstream licenses (see `SOURCES.md`).
+work and follow their respective licenses (see `NOTICE.md`).
 
 ### Disclaimer
 

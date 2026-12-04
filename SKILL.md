@@ -58,7 +58,7 @@ pre-write gate (Agent 2) ──> recon ──> scan ──> kandidat ──> PoC
    re-verifikasi dilakukan. Nyatakan eksplisit mana yang sudah dicek dan mana
    yang masih outstanding. Jangan tawarkan draft sebagai langkah pertama.
 2. **Recon (Agent 1):** subfinder → httpx → katana. Petakan permukaan.
-3. **Scan (Agent 1):** nuclei (+ nuclei-templates), ffuf, dirsearch. Cari
+3. **Scan (Agent 1):** nuclei (+ scan templates), ffuf, dirsearch. Cari
    kandidat. Scan otomatis hanya menghasilkan kandidat, bukan finding.
 4. **Kandidat → PoC (Agent 1):** untuk tiap kandidat, bangun PoC reproducible
    + log + state-diff. Satu kandidat = satu PoC.
@@ -87,8 +87,8 @@ pre-write gate (Agent 2) ──> recon ──> scan ──> kandidat ──> PoC
 
 ## Peta isi pack
 
-> ATRIBUSI: semua komponen di `sources/` adalah karya orang lain
-> (author aslinya, lihat `SOURCES.md`) — BUKAN karya kadocay. Karya
+> ATRIBUSI: semua komponen di `sources/` adalah karya pihak ketiga
+> (lihat `NOTICE.md`) — BUKAN karya kadocay. Karya
 > kadocay di repo ini hanya kurasi + workflow 2-agent (`SKILL.md`,
 > `VALIDATOR.md`). Jangan diklaim sebagai hasil sendiri.
 
@@ -96,18 +96,18 @@ pre-write gate (Agent 2) ──> recon ──> scan ──> kandidat ──> PoC
 
 | Sub-skill | Lokasi | Isi | Dipakai untuk |
 |---|---|---|---|
-| Claude-BugHunter | `sources/claude-bughunter/` | 85 skill, 16 command (`recon`, `hunt`, `validate`, `report`, `triage`, `scope`, `surface`, `chain`, `diff`, `intel`, `autopilot`, `web3-audit`...), kurasi 681 laporan HackerOne, 24 kelas vuln | Perintah + skill per kelas vuln (hunt-idor, hunt-ssrf, hunt-jwt-crypto, hunt-business-logic, dst.); `validate` = pola validasi Agent 2 |
-| security-audit-skill | `sources/security-audit-skill/skills/security-audit/` | Skill audit Cloudflare: RECONNAISSANCE, WEB-PROTOCOL-AND-AUTH, ATTACK-CLASSES, VALIDATION-AND-REPORTING, HUNTING, + report-schema.json | Checklist audit menyeluruh; VALIDATION-AND-REPORTING = rujukan format laporan + validasi |
-| Agentic-Bug-Hunter | `sources/agentic-bug-hunter/` | 20+ skill (`bug-chaining`, `report-writing`, `graphql-audit`, `credential-attack`, `client-reverse`...), `SKILL.md`, `install_tools.sh` | Bug chaining, penulisan laporan, audit GraphQL/MCP/LLM |
-| bug-bounty-hunting-prompts | `sources/bug-bounty-hunting-prompts/phases/` | Prompt fase 00–10: recon → access → sweep → closeout → scope → critical → triage → validate/escalate → verify/escalate → independent-escalation → triage-gate → self-duplicate-check | Alur fase per fase; `phase-08a-independent-escalation` + `phase-10-self-duplicate-check` = pola Agent 2 |
+| Hunt skills | `sources/hunt-skills/` | 85 skill, 16 command (`recon`, `hunt`, `validate`, `report`, `triage`, `scope`, `surface`, `chain`, `diff`, `intel`, `autopilot`, `web3-audit`...), kurasi 681 laporan HackerOne, 24 kelas vuln | Perintah + skill per kelas vuln (hunt-idor, hunt-ssrf, hunt-jwt-crypto, hunt-business-logic, dst.); `validate` = pola validasi Agent 2 |
+| Audit skill | `sources/audit-skill/skills/security-audit/` | Skill audit: RECONNAISSANCE, WEB-PROTOCOL-AND-AUTH, ATTACK-CLASSES, VALIDATION-AND-REPORTING, HUNTING, + report-schema.json | Checklist audit menyeluruh; VALIDATION-AND-REPORTING = rujukan format laporan + validasi |
+| Chain skills | `sources/chain-skills/` | 20+ skill (`bug-chaining`, `report-writing`, `graphql-audit`, `credential-attack`, `client-reverse`...), `SKILL.md`, `install_tools.sh` | Bug chaining, penulisan laporan, audit GraphQL/MCP/LLM |
+| Hunt prompts | `sources/hunt-prompts/phases/` | Prompt fase 00–10: recon → access → sweep → closeout → scope → critical → triage → validate/escalate → verify/escalate → independent-escalation → triage-gate → self-duplicate-check | Alur fase per fase; `phase-08a-independent-escalation` + `phase-10-self-duplicate-check` = pola Agent 2 |
 
 ### Referensi / metodologi (`sources/`, rujukan saja)
 
 | Referensi | Lokasi | Dipakai untuk |
 |---|---|---|
-| PayloadsAllTheThings | `sources/payloadsallthethings/` | Payload + bypass per kelas vuln (XSS, SQLi, SSRF, IDOR, dst.). Rujukan teknik — **jangan copy mentah ke laporan**. |
-| HackTricks | `sources/hacktricks/src/` | Wiki teknik (`pentesting-web`, `network-services-pentesting`, `generic-methodologies-and-resources`). Rujukan teknik. |
-| nuclei-templates | `sources/nuclei-templates/` | 11.000+ template deteksi untuk nuclei (CVE, misconfig, exposed panel). |
+| Payload library | `sources/payloads/` | Payload + bypass per kelas vuln (XSS, SQLi, SSRF, IDOR, dst.). Rujukan teknik — **jangan copy mentah ke laporan**. |
+| Technique wiki | `sources/wiki/src/` | Wiki teknik (`pentesting-web`, `network-services-pentesting`, `generic-methodologies-and-resources`). Rujukan teknik. |
+| Scan templates | `sources/templates/` | 11.000+ template deteksi untuk nuclei (CVE, misconfig, exposed panel). |
 | OWASP CheatSheetSeries | (online, tidak di-clone) | Rujukan hardening + checklist per kelas vuln. |
 
 ### Tools (biner di `~/workspace/tools/`)
@@ -121,7 +121,7 @@ dalfox/sqlmap (per kelas) → interactsh (OOB)**. Detail + versi + path di
 | Subdomain pasif | subfinder | `subfinder -d target.com -o subdomains.txt` |
 | Live host + fingerprint | httpx | `httpx -l subdomains.txt -title -tech-detect -status-code -rl 50` |
 | Crawl endpoint | katana | `katana -u https://target.com -rl 50 -o urls.txt` |
-| Scan template | nuclei | `nuclei -l live.txt -t ~/workspace/custom-skills/bug-bounty-mega-pack/sources/nuclei-templates/ -rl 50` |
+| Scan template | nuclei | `nuclei -l live.txt -t ~/workspace/custom-skills/bug-bounty-mega-pack/sources/templates/ -rl 50` |
 | Fuzz path/param | ffuf | `ffuf -u https://target.com/FUZZ -w wordlist.txt -rate 50` |
 | Direktori | dirsearch | `dirsearch -u https://target.com -e php,html,js` |
 | SQLi | sqlmap | `sqlmap -u "https://target.com/?id=1" --batch --level 1` |
@@ -138,22 +138,24 @@ ffuf / dirsearch, pakai recon pasif + testing manual saja.
 ```
 bug-bounty-mega-pack/
 ├── SKILL.md            # skill induk ini
-├── README.md           # README bilingual (ID + EN) — versi repo GitHub
+├── PLAYBOOK.md         # playbook terpadu (wajah utama repo)
+├── README.md           # README (English)
 ├── VALIDATOR.md        # checklist validasi Agent 2
 ├── TOOLS.md            # daftar tool + versi + path biner
+├── NOTICE.md           # copyright notice tiap komponen di sources/
 ├── .gitignore
-├── SOURCES.md          # asal tiap sumber + commit SHA + lisensi
-└── sources/            # clone upstream (bukan submodule)
-    ├── claude-bughunter/
-    ├── security-audit-skill/
-    ├── agentic-bug-hunter/
-    ├── bug-bounty-hunting-prompts/
-    ├── payloadsallthethings/
-    ├── hacktricks/
-    └── nuclei-templates/
+└── sources/            # library referensi pihak ketiga
+    ├── hunt-skills/
+    ├── audit-skill/
+    ├── chain-skills/
+    ├── hunt-prompts/
+    ├── payloads/
+    ├── wiki/
+    └── templates/
 ```
 
 ## Lisensi
 
-Isi pack ini mengikuti lisensi masing-masing upstream (lihat `SOURCES.md`).
-Dokumen pack ini (SKILL.md, README.md, VALIDATOR.md, TOOLS.md): MIT.
+Isi pack ini mengikuti lisensi masing-masing komponen di `sources/`
+(lihat `NOTICE.md`). Dokumen pack ini (SKILL.md, PLAYBOOK.md, README.md,
+VALIDATOR.md, TOOLS.md): MIT.

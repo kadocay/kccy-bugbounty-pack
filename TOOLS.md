@@ -7,7 +7,7 @@ jalankan scan ke target luar dari pack ini tanpa scope program yang sah.
 
 | Lokasi | Isi |
 |---|---|
-| `~/.pdtm/go/bin/` | Tool ProjectDiscovery yang di-install via `pdtm` |
+| `~/.pdtm/go/bin/` | Tool Go yang di-install via `pdtm` |
 | `~/workspace/tools/bin/` | `pdtm`, `ffuf`, `interactsh-client` (go install manual) |
 | `~/workspace/tools/venv/bin/` | `sqlmap`, `dirsearch` (Python venv) |
 | `~/workspace/tools/go/bin/` | Go toolchain 1.23.4 (untuk install/update tool Go) |
@@ -18,7 +18,7 @@ Tambahkan ke PATH sebelum memakai:
 export PATH="$HOME/.pdtm/go/bin:$HOME/workspace/tools/bin:$HOME/workspace/tools/venv/bin:$PATH"
 ```
 
-## Tool Go (ProjectDiscovery + ffuf)
+## Tool Go
 
 | Tool | Versi | Path | Verifikasi |
 |---|---|---|---|
@@ -37,13 +37,12 @@ export PATH="$HOME/.pdtm/go/bin:$HOME/workspace/tools/bin:$HOME/workspace/tools/
 Catatan install:
 
 - `ffuf` dan `interactsh-client` **tidak ada** di daftar `pdtm`
-  (`ffuf not found in the list`) — di-install manual via `go install`:
-  `go install github.com/ffuf/ffuf/v2@latest` dan
-  `go install github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest`.
+  (`ffuf not found in the list`) — di-install manual dari release
+  binary masing-masing, lalu ditaruh di `~/workspace/tools/bin/`.
 - `naabu` memperingatkan soal `libpcap-dev` (opsional; tanpa itu, mode
   tertentu tidak jalan). `nmap` opsional, tidak wajib.
-- Update semua tool ProjectDiscovery: `pdtm -ua`. Update ffuf /
-  interactsh-client: ulangi `go install ...@latest`.
+- Update semua tool Go: `pdtm -ua`. Update ffuf /
+  interactsh-client: unduh ulang release binary terbarunya.
 
 ## Tool Python
 
@@ -67,5 +66,5 @@ tidak ada batas rate — wajib set `-rate`.
 
 ## Template nuclei
 
-`sources/nuclei-templates/` (clone shallow, 101 MB, commit `cd16b85`).
+`sources/templates/` (clone shallow, 101 MB, commit `cd16b85`).
 Update: `nuclei -update-templates` (mengunduh ke `~/nuclei-templates`).
