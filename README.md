@@ -14,6 +14,16 @@ metodologi + 10 tool keamanan, digabung dalam satu repo. Dibuat untuk
 (Agent 1: recon + PoC, Agent 2: validator independen) supaya tidak ada laporan
 invalid yang lolos ke vendor.
 
+### ⚠️ Kredit — baca dulu
+
+**Semua skill, tool, dan referensi di paket ini adalah karya orang lain
+(author aslinya) — BUKAN hasil karya kadocay.** Repo ini hanya
+**mengkurasi dan menggabungkan** karya mereka dalam satu tempat.
+Karya kadocay di sini hanya: kurasi + workflow 2-agent (`SKILL.md`,
+`VALIDATOR.md`) + dokumentasi. Daftar author + link aslinya ada di
+[`SOURCES.md`](SOURCES.md) — dilarang mengklaim isi `sources/` sebagai
+hasil sendiri.
+
 ### Isi paket
 
 | Komponen | Sumber | Bintang | Fungsi |
@@ -157,17 +167,22 @@ kccy-bugbounty-pack/
 ├── README.md           # file ini
 ├── VALIDATOR.md        # checklist validasi Agent 2
 ├── TOOLS.md            # daftar tool + versi + path biner
-├── SOURCES.md          # asal tiap sumber + commit + lisensi (+ cara clone)
+├── SOURCES.md          # asal tiap sumber + commit + lisensi
 ├── .gitignore
-└── sources/            # LOKAL SAJA, tidak ikut di-push (lihat SOURCES.md)
+└── sources/            # karya pihak ketiga (lihat Kredit di atas)
+    ├── claude-bughunter/
+    ├── security-audit-skill/
+    ├── agentic-bug-hunter/
+    ├── bug-bounty-hunting-prompts/
+    ├── payloadsallthethings/
+    ├── hacktricks/
+    └── nuclei-templates/
 ```
 
 ### Lisensi
 
-MIT — lihat `LICENSE`. Repo ini hanya berisi karya sendiri (SKILL.md,
-README.md, VALIDATOR.md, TOOLS.md, SOURCES.md); karya orang lain TIDAK
-ditampilkan di sini — ambil langsung dari upstream masing-masing
-(lihat `SOURCES.md`).
+MIT — lihat `LICENSE`. Isi `sources/` adalah karya author aslinya dan
+mengikuti lisensi masing-masing upstream (lihat `SOURCES.md`).
 
 ### Disclaimer
 
@@ -186,6 +201,16 @@ methodology references + 10 security tools, merged into a single repo. Built
 for [kadocay](https://github.com/kadocay) — used by 2 separate agents
 (Agent 1: recon + PoC, Agent 2: independent validator) so no invalid report
 reaches a vendor.
+
+### ⚠️ Credits — read first
+
+**All skills, tools, and references in this pack are other people's work
+(their original authors) — NOT kadocay's work.** This repo only **curates
+and bundles** their work in one place. Kadocay's original contribution
+here is only: the curation + the 2-agent workflow (`SKILL.md`,
+`VALIDATOR.md`) + documentation. Full author list + upstream links are in
+[`SOURCES.md`](SOURCES.md) — do not claim the contents of `sources/` as
+your own.
 
 ### Contents
 
@@ -330,16 +355,22 @@ kccy-bugbounty-pack/
 ├── README.md           # this file
 ├── VALIDATOR.md        # Agent 2 validation checklist
 ├── TOOLS.md            # tool list + versions + binary paths
-├── SOURCES.md          # origin of each source + commit + license (+ how to clone)
+├── SOURCES.md          # origin of each source + commit + license
 ├── .gitignore
-└── sources/            # LOCAL ONLY, not pushed (see SOURCES.md)
+└── sources/            # third-party work (see Credits above)
+    ├── claude-bughunter/
+    ├── security-audit-skill/
+    ├── agentic-bug-hunter/
+    ├── bug-bounty-hunting-prompts/
+    ├── payloadsallthethings/
+    ├── hacktricks/
+    └── nuclei-templates/
 ```
 
 ### License
 
-MIT — see `LICENSE`. This repo only contains original work (SKILL.md,
-README.md, VALIDATOR.md, TOOLS.md, SOURCES.md); other people's work is NOT
-shown here — get it directly from each upstream (see `SOURCES.md`).
+MIT — see `LICENSE`. Contents of `sources/` are their original authors'
+work and follow their respective upstream licenses (see `SOURCES.md`).
 
 ### Disclaimer
 

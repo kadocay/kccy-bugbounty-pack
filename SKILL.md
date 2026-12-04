@@ -87,8 +87,10 @@ pre-write gate (Agent 2) ──> recon ──> scan ──> kandidat ──> PoC
 
 ## Peta isi pack
 
-> `sources/` HANYA ada di mesin lokal — tidak ikut di-push ke repo publik.
-> Clone sendiri dari link upstream di `SOURCES.md` kalau butuh isinya.
+> ATRIBUSI: semua komponen di `sources/` adalah karya orang lain
+> (author aslinya, lihat `SOURCES.md`) — BUKAN karya kadocay. Karya
+> kadocay di repo ini hanya kurasi + workflow 2-agent (`SKILL.md`,
+> `VALIDATOR.md`). Jangan diklaim sebagai hasil sendiri.
 
 ### Skill bundle (`sources/`)
 

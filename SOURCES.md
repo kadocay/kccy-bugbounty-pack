@@ -1,12 +1,15 @@
 # SOURCES.md — Asal Tiap Sumber
 
-> PENTING: `sources/` HANYA ada di mesin lokal dan TIDAK ikut di-push ke
-> repo publik — karya orang lain tidak ditampilkan di repo ini. Tabel di
-> bawah adalah daftar upstream-nya: clone sendiri dari URL masing-masing
-> kalau butuh isinya (semua di-clone shallow `--depth 1` pada 4 Des 2026).
+> ATRIBUSI: semua sumber di bawah ini adalah karya author aslinya
+> masing-masing — BUKAN karya kadocay. Repo ini hanya mengkurasi +
+> menggabungkannya; karya kadocay di sini adalah workflow 2-agent
+> (`SKILL.md`, `VALIDATOR.md`). Lisensi tiap sumber mengikuti
+> upstream-nya.
 
-Semua sumber di-clone shallow (`--depth 1`) pada 4 Des 2026. Commit SHA di
-bawah adalah catatan asal — untuk update, clone ulang dari URL upstream.
+Semua sumber di-clone shallow (`--depth 1`) pada 4 Des 2026 dan
+ter-push ke repo ini sebagai konten biasa (bukan submodule). Commit SHA
+di bawah adalah catatan asal — untuk update, clone ulang dari URL
+upstream.
 
 | Komponen | Upstream | Commit (4 Des 2026) | Lisensi |
 |---|---|---|---|
