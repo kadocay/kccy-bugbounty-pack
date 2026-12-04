@@ -1,0 +1,29 @@
+# Secrets & credentials — never commit
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*secret*
+*credentials*
+*token*
+config/secrets.*
+
+# Python / Go build artefacts
+__pycache__/
+*.pyc
+venv/
+.venv/
+go/pkg/
+go/bin/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local tool state (not part of the pack)
+nuclei-templates/.git/
