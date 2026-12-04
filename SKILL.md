@@ -87,6 +87,9 @@ pre-write gate (Agent 2) ──> recon ──> scan ──> kandidat ──> PoC
 
 ## Peta isi pack
 
+> `sources/` HANYA ada di mesin lokal — tidak ikut di-push ke repo publik.
+> Clone sendiri dari link upstream di `SOURCES.md` kalau butuh isinya.
+
 ### Skill bundle (`sources/`)
 
 | Sub-skill | Lokasi | Isi | Dipakai untuk |

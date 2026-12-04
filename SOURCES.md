@@ -1,9 +1,12 @@
 # SOURCES.md — Asal Tiap Sumber
 
-Semua sumber di-clone shallow (`--depth 1`) pada 4 Des 2026. Direktori
-`.git` upstream dihapus sebelum push repo ini (supaya `sources/` ter-push
-sebagai konten biasa, bukan submodule kosong). Commit SHA di bawah adalah
-catatan asal — untuk update, clone ulang dari URL upstream.
+> PENTING: `sources/` HANYA ada di mesin lokal dan TIDAK ikut di-push ke
+> repo publik — karya orang lain tidak ditampilkan di repo ini. Tabel di
+> bawah adalah daftar upstream-nya: clone sendiri dari URL masing-masing
+> kalau butuh isinya (semua di-clone shallow `--depth 1` pada 4 Des 2026).
+
+Semua sumber di-clone shallow (`--depth 1`) pada 4 Des 2026. Commit SHA di
+bawah adalah catatan asal — untuk update, clone ulang dari URL upstream.
 
 | Komponen | Upstream | Commit (4 Des 2026) | Lisensi |
 |---|---|---|---|

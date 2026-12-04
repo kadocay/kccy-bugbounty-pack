@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "hackerone": {
-      "command": "python3",
-      "args": ["${PLUGIN_ROOT}/mcp/hackerone/server.py"]
-    }
-  }
-}

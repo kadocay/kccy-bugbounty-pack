@@ -157,22 +157,17 @@ kccy-bugbounty-pack/
 ├── README.md           # file ini
 ├── VALIDATOR.md        # checklist validasi Agent 2
 ├── TOOLS.md            # daftar tool + versi + path biner
-├── SOURCES.md          # asal tiap sumber + commit + lisensi
+├── SOURCES.md          # asal tiap sumber + commit + lisensi (+ cara clone)
 ├── .gitignore
-└── sources/            # clone upstream (konten, bukan submodule)
-    ├── claude-bughunter/
-    ├── security-audit-skill/
-    ├── agentic-bug-hunter/
-    ├── bug-bounty-hunting-prompts/
-    ├── payloadsallthethings/
-    ├── hacktricks/
-    └── nuclei-templates/
+└── sources/            # LOKAL SAJA, tidak ikut di-push (lihat SOURCES.md)
 ```
 
 ### Lisensi
 
-MIT — lihat `LICENSE`. Isi `sources/` mengikuti lisensi masing-masing
-upstream (lihat `SOURCES.md`).
+MIT — lihat `LICENSE`. Repo ini hanya berisi karya sendiri (SKILL.md,
+README.md, VALIDATOR.md, TOOLS.md, SOURCES.md); karya orang lain TIDAK
+ditampilkan di sini — ambil langsung dari upstream masing-masing
+(lihat `SOURCES.md`).
 
 ### Disclaimer
 
@@ -335,22 +330,16 @@ kccy-bugbounty-pack/
 ├── README.md           # this file
 ├── VALIDATOR.md        # Agent 2 validation checklist
 ├── TOOLS.md            # tool list + versions + binary paths
-├── SOURCES.md          # origin of each source + commit + license
+├── SOURCES.md          # origin of each source + commit + license (+ how to clone)
 ├── .gitignore
-└── sources/            # upstream clones (content, not submodules)
-    ├── claude-bughunter/
-    ├── security-audit-skill/
-    ├── agentic-bug-hunter/
-    ├── bug-bounty-hunting-prompts/
-    ├── payloadsallthethings/
-    ├── hacktricks/
-    └── nuclei-templates/
+└── sources/            # LOCAL ONLY, not pushed (see SOURCES.md)
 ```
 
 ### License
 
-MIT — see `LICENSE`. Contents of `sources/` follow their respective
-upstream licenses (see `SOURCES.md`).
+MIT — see `LICENSE`. This repo only contains original work (SKILL.md,
+README.md, VALIDATOR.md, TOOLS.md, SOURCES.md); other people's work is NOT
+shown here — get it directly from each upstream (see `SOURCES.md`).
 
 ### Disclaimer
 
