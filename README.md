@@ -20,24 +20,19 @@ your own.
 
 ### Contents
 
-| Component | Source | Stars | Purpose |
-|---|---|---|---|
-| Claude-BugHunter | elementalsouls/Claude-BugHunter | 30.2K ★ | 85 skills + 16 commands; curated from 681 HackerOne reports, 24 vuln classes |
-| security-audit-skill | cloudflare/security-audit-skill | 81.2K ★ | Cloudflare audit skill: recon, web/auth, attack classes, validation + reporting |
-| Agentic-Bug-Hunter | awarexone/Agentic-Bug-Hunter | 6.1K ★ | Bug chaining, report writing, GraphQL/MCP/LLM audits |
-| bug-bounty-hunting-prompts | mdpsec/bug-bounty-hunting-prompts | 954 ★ | Phase 00–10 prompts: recon → triage → validation → duplicate-check |
-| PayloadsAllTheThings | swisskyrepo/PayloadsAllTheThings | 83.1K ★ | Payloads + bypasses per vuln class (technique reference) |
-| HackTricks | HackTricks-wiki/hacktricks | 12.8K ★ | Hacking techniques wiki (technique reference) |
-| nuclei-templates | projectdiscovery/nuclei-templates | 13.4K ★ | 11,000+ detection templates for nuclei |
-| subfinder | projectdiscovery/subfinder | 14.9K ★ | Passive subdomain enumeration |
-| httpx | projectdiscovery/httpx | — | Live-host probing + fingerprinting |
-| katana | projectdiscovery/katana | — | Endpoint crawler (incl. SPA/JS) |
-| nuclei | projectdiscovery/nuclei | 33.4K ★ | Template scanner for CVEs/misconfigs |
-| ffuf | ffuf/ffuf | 17.1K ★ | Path/parameter/virtual-host fuzzer |
-| dirsearch | maurosoria/dirsearch | 15.1K ★ | Web directory brute-forcer |
-| sqlmap | sqlmapproject/sqlmap | — | SQL injection detection + exploitation |
-| interactsh-client | projectdiscovery/interactsh | — | OOB server for blind bugs (SSRF, XXE, etc.) |
-| dnsx / naabu / tlsx / notify | projectdiscovery | — | DNS, port scan, TLS, notifications |
+Everything below lives **inside this repo** — no external links needed to
+use it. (Full credits for the original authors are in
+[`SOURCES.md`](SOURCES.md).)
+
+| Component | In this repo | Purpose |
+|---|---|---|
+| Claude-BugHunter | `sources/claude-bughunter/` | 85 skills + 16 commands; curated from 681 HackerOne reports, 24 vuln classes |
+| security-audit-skill | `sources/security-audit-skill/` | Audit skill: recon, web/auth, attack classes, validation + reporting |
+| Agentic-Bug-Hunter | `sources/agentic-bug-hunter/` | Bug chaining, report writing, GraphQL/MCP/LLM audits |
+| bug-bounty-hunting-prompts | `sources/bug-bounty-hunting-prompts/` | Phase 00–10 prompts: recon → triage → validation → duplicate-check |
+| PayloadsAllTheThings | `sources/payloadsallthethings/` | Payloads + bypasses per vuln class (technique reference) |
+| HackTricks | `sources/hacktricks/` | Hacking techniques wiki (technique reference) |
+| nuclei-templates | `sources/nuclei-templates/` | 11,000+ detection templates for nuclei |
 
 ### Install
 
